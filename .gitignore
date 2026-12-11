@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Databases & local state
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment files
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ML artifacts & large model weights
+ml/models/checkpoints/
+ml/models/cache/
+ml/datasets/grouped_local/
+ml/datasets/*.jsonl
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Additional deployment secrets
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Generated TypeScript files
+*.tsbuildinfo

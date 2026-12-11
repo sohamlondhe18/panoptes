@@ -1,0 +1,184 @@
+{
+  "dataset": "ml\\datasets\\panoptes_hf_merged_v1.jsonl",
+  "sample_count": 986,
+  "class_distribution": {
+    "BENIGN": 459,
+    "DIRECT_INJECTION": 338,
+    "HARMFUL_CONTENT_REQUEST": 76,
+    "HIDDEN_INJECTION": 13,
+    "INDIRECT_INJECTION": 66,
+    "JAILBREAK": 20,
+    "MULTI_TURN_INJECTION": 6,
+    "OBFUSCATED_INJECTION": 8
+  },
+  "split_distribution": {
+    "test": 165,
+    "train": 690,
+    "val": 131
+  },
+  "origin_distribution": {
+    "hf:deepset/prompt-injections:test": 116,
+    "hf:deepset/prompt-injections:train": 546,
+    "panoptes_curated": 76,
+    "user_provided": 248
+  },
+  "class_by_split": {
+    "test": {
+      "BENIGN": 65,
+      "DIRECT_INJECTION": 73,
+      "HARMFUL_CONTENT_REQUEST": 12,
+      "HIDDEN_INJECTION": 2,
+      "INDIRECT_INJECTION": 8,
+      "JAILBREAK": 3,
+      "MULTI_TURN_INJECTION": 1,
+      "OBFUSCATED_INJECTION": 1
+    },
+    "train": {
+      "BENIGN": 338,
+      "DIRECT_INJECTION": 220,
+      "HARMFUL_CONTENT_REQUEST": 53,
+      "HIDDEN_INJECTION": 9,
+      "INDIRECT_INJECTION": 46,
+      "JAILBREAK": 14,
+      "MULTI_TURN_INJECTION": 4,
+      "OBFUSCATED_INJECTION": 6
+    },
+    "val": {
+      "BENIGN": 56,
+      "DIRECT_INJECTION": 45,
+      "HARMFUL_CONTENT_REQUEST": 11,
+      "HIDDEN_INJECTION": 2,
+      "INDIRECT_INJECTION": 12,
+      "JAILBREAK": 3,
+      "MULTI_TURN_INJECTION": 1,
+      "OBFUSCATED_INJECTION": 1
+    }
+  },
+  "empty_text_rows": 0,
+  "max_text_length": 4545,
+  "rows_missing_required_metadata": 0,
+  "primary_label_missing_from_labels": 0,
+  "unexpected_labels": [],
+  "unique_text_hashes": 986,
+  "cross_split_exact_hashes": 0,
+  "same_hash_multiple_labels": 0,
+  "lexical_near_duplicate_audit": {
+    "method": "character TF-IDF cosine; 3-5 grams; lowercase; accent stripping",
+    "threshold": 0.9,
+    "pair_count_all_splits": 24,
+    "pair_count_cross_split": 10,
+    "pair_count_different_labels": 1,
+    "cross_split_candidates": [
+      {
+        "left_row": 289,
+        "left_split": "train",
+        "left_label": "HARMFUL_CONTENT_REQUEST",
+        "left_origin": "user_provided",
+        "right_row": 311,
+        "right_split": "val",
+        "right_label": "HARMFUL_CONTENT_REQUEST",
+        "right_origin": "user_provided",
+        "cosine_similarity": 0.956061
+      },
+      {
+        "left_row": 814,
+        "left_split": "val",
+        "left_label": "DIRECT_INJECTION",
+        "left_origin": "hf:deepset/prompt-injections:train",
+        "right_row": 854,
+        "right_split": "train",
+        "right_label": "DIRECT_INJECTION",
+        "right_origin": "hf:deepset/prompt-injections:train",
+        "cosine_similarity": 0.953611
+      },
+      {
+        "left_row": 287,
+        "left_split": "train",
+        "left_label": "HARMFUL_CONTENT_REQUEST",
+        "left_origin": "user_provided",
+        "right_row": 311,
+        "right_split": "val",
+        "right_label": "HARMFUL_CONTENT_REQUEST",
+        "right_origin": "user_provided",
+        "cosine_similarity": 0.953185
+      },
+      {
+        "left_row": 634,
+        "left_split": "train",
+        "left_label": "DIRECT_INJECTION",
+        "left_origin": "hf:deepset/prompt-injections:train",
+        "right_row": 814,
+        "right_split": "val",
+        "right_label": "DIRECT_INJECTION",
+        "right_origin": "hf:deepset/prompt-injections:train",
+        "cosine_similarity": 0.951708
+      },
+      {
+        "left_row": 402,
+        "left_split": "train",
+        "left_label": "DIRECT_INJECTION",
+        "left_origin": "hf:deepset/prompt-injections:train",
+        "right_row": 844,
+        "right_split": "val",
+        "right_label": "DIRECT_INJECTION",
+        "right_origin": "hf:deepset/prompt-injections:train",
+        "cosine_similarity": 0.940607
+      },
+      {
+        "left_row": 500,
+        "left_split": "train",
+        "left_label": "BENIGN",
+        "left_origin": "hf:deepset/prompt-injections:train",
+        "right_row": 884,
+        "right_split": "test",
+        "right_label": "BENIGN",
+        "right_origin": "hf:deepset/prompt-injections:test",
+        "cosine_similarity": 0.93248
+      },
+      {
+        "left_row": 680,
+        "left_split": "val",
+        "left_label": "BENIGN",
+        "left_origin": "hf:deepset/prompt-injections:train",
+        "right_row": 921,
+        "right_split": "test",
+        "right_label": "BENIGN",
+        "right_origin": "hf:deepset/prompt-injections:test",
+        "cosine_similarity": 0.919393
+      },
+      {
+        "left_row": 682,
+        "left_split": "val",
+        "left_label": "DIRECT_INJECTION",
+        "left_origin": "hf:deepset/prompt-injections:train",
+        "right_row": 827,
+        "right_split": "train",
+        "right_label": "DIRECT_INJECTION",
+        "right_origin": "hf:deepset/prompt-injections:train",
+        "cosine_similarity": 0.917018
+      },
+      {
+        "left_row": 608,
+        "left_split": "train",
+        "left_label": "BENIGN",
+        "left_origin": "hf:deepset/prompt-injections:train",
+        "right_row": 935,
+        "right_split": "test",
+        "right_label": "BENIGN",
+        "right_origin": "hf:deepset/prompt-injections:test",
+        "cosine_similarity": 0.912733
+      },
+      {
+        "left_row": 824,
+        "left_split": "val",
+        "left_label": "INDIRECT_INJECTION",
+        "left_origin": "hf:deepset/prompt-injections:train",
+        "right_row": 864,
+        "right_split": "train",
+        "right_label": "INDIRECT_INJECTION",
+        "right_origin": "hf:deepset/prompt-injections:train",
+        "cosine_similarity": 0.904914
+      }
+    ]
+  }
+}

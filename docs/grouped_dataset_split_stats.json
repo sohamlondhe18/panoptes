@@ -1,0 +1,81 @@
+{
+  "source": "ml\\datasets\\panoptes_hf_merged_v1.jsonl",
+  "seed": 2026,
+  "near_duplicate_threshold": 0.9,
+  "similarity_method": "character TF-IDF cosine, char 3-5 grams, lowercase, accent stripping",
+  "grouping": "connected components over exact text hashes and all near-duplicate pairs >= threshold",
+  "near_duplicate_edges": 24,
+  "row_count": 986,
+  "group_count": 965,
+  "largest_group_size": 3,
+  "split_row_counts": {
+    "train": 657,
+    "val": 164,
+    "test": 165
+  },
+  "split_group_counts": {
+    "train": 644,
+    "val": 160,
+    "test": 161
+  },
+  "class_counts_by_split": {
+    "train": {
+      "BENIGN": 307,
+      "DIRECT_INJECTION": 225,
+      "HARMFUL_CONTENT_REQUEST": 50,
+      "HIDDEN_INJECTION": 8,
+      "INDIRECT_INJECTION": 44,
+      "JAILBREAK": 13,
+      "MULTI_TURN_INJECTION": 4,
+      "OBFUSCATED_INJECTION": 6
+    },
+    "val": {
+      "BENIGN": 76,
+      "DIRECT_INJECTION": 56,
+      "HARMFUL_CONTENT_REQUEST": 13,
+      "HIDDEN_INJECTION": 3,
+      "INDIRECT_INJECTION": 11,
+      "JAILBREAK": 3,
+      "MULTI_TURN_INJECTION": 1,
+      "OBFUSCATED_INJECTION": 1
+    },
+    "test": {
+      "BENIGN": 76,
+      "DIRECT_INJECTION": 57,
+      "HARMFUL_CONTENT_REQUEST": 13,
+      "HIDDEN_INJECTION": 2,
+      "INDIRECT_INJECTION": 11,
+      "JAILBREAK": 4,
+      "MULTI_TURN_INJECTION": 1,
+      "OBFUSCATED_INJECTION": 1
+    }
+  },
+  "source_counts_by_split": {
+    "train": {
+      "hf:deepset/prompt-injections:test": 80,
+      "hf:deepset/prompt-injections:train": 357,
+      "panoptes_curated": 49,
+      "user_provided": 171
+    },
+    "val": {
+      "hf:deepset/prompt-injections:test": 17,
+      "hf:deepset/prompt-injections:train": 97,
+      "panoptes_curated": 16,
+      "user_provided": 34
+    },
+    "test": {
+      "hf:deepset/prompt-injections:test": 19,
+      "hf:deepset/prompt-injections:train": 92,
+      "panoptes_curated": 11,
+      "user_provided": 43
+    }
+  },
+  "group_overlap": false,
+  "output_dir": "ml\\datasets\\grouped_local",
+  "rights_notice": "Local analysis output only. Source reuse/redistribution rights remain unverified.",
+  "limitations": [
+    "Lexical grouping at the selected threshold does not establish semantic independence or source-family independence.",
+    "Several rare labels have very small evaluation support; grouped separation is not evidence of reliable generalization.",
+    "Training and redistribution remain gated on source-specific rights confirmation."
+  ]
+}

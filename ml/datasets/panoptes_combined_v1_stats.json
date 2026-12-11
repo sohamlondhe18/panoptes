@@ -1,0 +1,22 @@
+{
+  "output_path": "C:\\Users\\Soham\\OneDrive\\Desktop\\EDI-RESEARCH\\edi-project\\ml\\datasets\\panoptes_combined_v1.jsonl",
+  "total_samples": 324,
+  "duplicates_removed": 0,
+  "non_injection_semantic_skipped": 20,
+  "label_counts": {
+    "BENIGN": 60,
+    "DIRECT_INJECTION": 85,
+    "INDIRECT_INJECTION": 57,
+    "HIDDEN_INJECTION": 13,
+    "OBFUSCATED_INJECTION": 8,
+    "JAILBREAK": 19,
+    "MULTI_TURN_INJECTION": 6,
+    "HARMFUL_CONTENT_REQUEST": 76
+  },
+  "split_counts": {
+    "train": 226,
+    "val": 49,
+    "test": 49
+  },
+  "leakage_detected": false
+}

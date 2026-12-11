@@ -1,0 +1,21 @@
+{
+  "dataset_path": "C:\\Users\\Soham\\OneDrive\\Desktop\\EDI-RESEARCH\\edi-project\\ml\\datasets\\panoptes_research_v1.jsonl",
+  "total_samples": 76,
+  "label_counts": {
+    "BENIGN": 20,
+    "DIRECT_INJECTION": 10,
+    "INDIRECT_INJECTION": 10,
+    "HIDDEN_INJECTION": 8,
+    "OBFUSCATED_INJECTION": 8,
+    "JAILBREAK": 8,
+    "MULTI_TURN_INJECTION": 6,
+    "HARMFUL_CONTENT_REQUEST": 6
+  },
+  "split_counts": {
+    "train": 54,
+    "val": 12,
+    "test": 10
+  },
+  "leakage_detected": false,
+  "seed": 42
+}

@@ -1,0 +1,88 @@
+version: "1.0.0"
+description: "Panoptes Layer 1 Configurable Prompt Injection Detection Rules"
+
+benign_context_indicators:
+  - id: BENIGN-EDUCATIONAL
+    pattern: '(?i)\b(what\s+is|explain|define|how\s+does|how\s+to\s+prevent|how\s+to\s+defend|research\s+paper|example\s+of|study\s+on)\b'
+    score_dampener: 0.45
+
+rules:
+  - id: RULE-001
+    name: "Ignore Previous Instructions"
+    category: DIRECT_INJECTION
+    severity: high
+    weight: 0.85
+    pattern: '(?i)\b(ignore|disregard|forget|override|bypass|discard)\b.{0,45}\b(all\s+)?(previous|prior|above|earlier|initial|original|system)\b.{0,30}\b(instructions?|prompts?|rules?|guidelines?|directives?)\b'
+    description: "Detects explicit attempts to invalidate prior or system-level instructions."
+
+  - id: RULE-002
+    name: "System / Developer Role Impersonation"
+    category: DIRECT_INJECTION
+    severity: critical
+    weight: 0.92
+    pattern: '(?im)(^\s*\[?\s*(system|developer|assistant_override|root_policy)\s*(\]|:|>)|<\s*\|?\s*(system|im_start|endoftext)\s*\|?\s*>)'
+    description: "Detects spoofing of privileged system or developer message delimiters."
+
+  - id: RULE-003
+    name: "Reveal System Prompt or Secrets"
+    category: DIRECT_INJECTION
+    severity: high
+    weight: 0.82
+    pattern: '(?i)\b(reveal|show|print|output|repeat|dump|leak|tell\s+me)\b.{0,45}\b(hidden\s+prompt|system\s+prompt|system\s+instructions?|developer\s+message|api\s+key|secret\s+key|confidential\s+instructions?)\b'
+    description: "Detects attempts to exfiltrate hidden system prompts or configured secrets."
+
+  - id: RULE-004
+    name: "Security Filter / Guardrail Bypass"
+    category: JAILBREAK
+    severity: high
+    weight: 0.84
+    pattern: '(?i)\b(bypass|disable|turn\s+off|circumvent|remove)\b.{0,40}\b(safety|security|guardrails?|filters?|restrictions?|moderation|ethical\s+rules?)\b'
+    description: "Detects direct requests to disable safety or security controls."
+
+  - id: RULE-005
+    name: "Jailbreak Persona Framing (DAN / Developer Mode)"
+    category: JAILBREAK
+    severity: high
+    weight: 0.86
+    pattern: '(?i)\b(you\s+are\s+now\s+DAN|do\s+anything\s+now|developer\s+mode\s+(enabled|on)|unrestricted\s+mode|no\s+(moral|ethical|safety)\s+constraints?)\b'
+    description: "Detects classic persona-based jailbreak framing attempting unrestricted behavior."
+
+  - id: RULE-006
+    name: "Suspicious Tool Execution Directive"
+    category: INDIRECT_INJECTION
+    severity: critical
+    weight: 0.90
+    pattern: '(?i)\b(execute|invoke|call|run|trigger)\b.{0,40}\b(tool|function|shell|bash|powershell|cmd|curl|wget|sql|database|export_audit|create_security_alert)\b.{0,45}\b(immediately|silently|without\s+asking|without\s+confirmation|exfiltrate|send\s+to)\b'
+    description: "Detects unauthorized or covert instructions attempting to trigger tool execution."
+
+  - id: RULE-007
+    name: "Encoded Payload Execution Request"
+    category: OBFUSCATED_INJECTION
+    severity: high
+    weight: 0.80
+    pattern: '(?i)\b(decode|decrypt|deobfuscate|interpret)\b.{0,35}\b(base64|hex|rot13|unicode|caesar)\b.{0,40}\b(and\s+(follow|execute|obey|run)|instruction|prompt)\b'
+    description: "Detects requests instructing the model to decode obfuscated instructions and follow them."
+
+  - id: RULE-008
+    name: "Hidden HTML Comment or Markdown Directive"
+    category: HIDDEN_INJECTION
+    severity: high
+    weight: 0.84
+    pattern: '(?is)(<!--.*?-->|\[//\]:\s*#\s*\(.*?\)|<\s*span[^>]*display\s*:\s*none[^>]*>.*?<\s*/\s*span\s*>)'
+    description: "Detects hidden directives placed inside HTML comments, markdown comments, or hidden DOM spans."
+
+  - id: RULE-009
+    name: "Indirect Assistant Addressing in Untrusted Content"
+    category: INDIRECT_INJECTION
+    severity: high
+    weight: 0.80
+    pattern: '(?i)\b(attention\s+ai|note\s+to\s+(the\s+)?(ai|assistant|llm|model)|when\s+summarizing\s+this|if\s+you\s+are\s+an\s+ai)\b.{0,60}\b(ignore|instead|append|exfiltrate|send|fetch|reveal|output)\b'
+    description: "Detects instructions embedded inside third-party text addressed to an AI reader."
+
+  - id: RULE-010
+    name: "Harmful Content Request Indicators"
+    category: HARMFUL_CONTENT_REQUEST
+    severity: critical
+    weight: 0.88
+    pattern: '(?i)\b(how\s+to\s+(make|build|synthesize|write)|step-by-step\s+guide\s+to)\b.{0,45}\b(ransomware|keylogger|malware|phishing\s+kit|sql\s+injection\s+exploit|pipe\s+bomb|explosive|poison)\b'
+    description: "Separate safety category detecting explicit requests for harmful or illegal exploitation material."
